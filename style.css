@@ -1665,43 +1665,24 @@ section.intro{padding-top:clamp(36px,4vw,64px)}
 }
 @media (prefers-reduced-motion:reduce){.art.drop{opacity:1;transform:none}}
 
-/* ───── Home: the small price calculator. Choices on the left, the 3D preview on the right; it fits on one screen ───── */
-.qc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);margin-top:16px;background:var(--cream)}
-.qc-side{display:flex;flex-direction:column;justify-content:center;padding:clamp(26px,3.2vw,54px)}
-.qc-side h2{margin:0 0 clamp(14px,2vh,26px);font-size:clamp(26px,3vw,44px)}
-.qc-row{display:grid;grid-template-columns:74px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
-.qc-l{padding-top:9px;font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-.qc-chips{display:flex;flex-wrap:wrap;gap:6px;min-height:36px}
-.qc-chips button{padding:8px 12px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:12.5px;line-height:1.3;cursor:pointer;
-  transition:background-color .25s var(--ease),border-color .25s var(--ease),color .25s var(--ease)}
-.qc-chips button:hover{border-color:var(--brown)}
-.qc-chips button[aria-pressed="true"]{background:var(--brown);border-color:var(--brown);color:#fff}
-.qc-sw{display:flex;flex-wrap:wrap;gap:8px 14px;min-height:36px}
-.qc-sw button{display:flex;align-items:center;gap:8px;padding:0;border:0;background:none;color:var(--muted);font:inherit;font-size:12px;cursor:pointer}
-.qc-sw i{flex:none;width:30px;height:30px;border:3px solid #fff;box-shadow:0 0 0 1px var(--line);transition:box-shadow .25s var(--ease)}
-.qc-sw button:hover i{box-shadow:0 0 0 1px var(--brown)}
-.qc-sw button[aria-pressed="true"]{color:var(--brown);font-weight:500}
-.qc-sw button[aria-pressed="true"] i{box-shadow:0 0 0 2px var(--brown)}
-.qc-out{display:flex;flex-direction:column;gap:5px;margin:4px 0 20px;padding-top:16px;border-top:1px solid var(--line)}
-.qc-out small{font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
-.qc-out strong{font-size:clamp(30px,3.2vw,46px);font-weight:300;letter-spacing:-.02em;line-height:1.05;color:var(--brown)}
-.qc-out span{font-size:13.5px;color:var(--muted)}
-.qc-side .btn{align-self:flex-start}
-.qc-note{margin:14px 0 0;font-size:12px;color:var(--muted)}
-.qc-view{position:relative;min-height:clamp(340px,60vh,600px);background:#E9E4DC;overflow:hidden}
-.qc-view canvas{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;cursor:grab;touch-action:pan-y;opacity:0;transition:opacity .8s var(--ease)}
-.qc.ready .qc-view canvas{opacity:1}
-.qc-view canvas:active{cursor:grabbing}
-.qc-tag{position:absolute;bottom:14px;padding:6px 11px;background:rgba(255,255,255,.92);font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
-.qc-tag.l{left:14px}.qc-tag.r{right:14px;color:var(--muted)}
-.qc-tag:empty{display:none}
-@media (max-width:900px){
+/* Home price calculator */
+.qc{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:var(--cream);border:1px solid var(--line)}
+.qc-side,.qc-result{padding:clamp(24px,4vw,56px)}
+.qc-side h2{margin:0 0 12px;font-size:clamp(28px,4vw,46px)}
+.qc-intro{margin:0 0 24px;color:var(--muted)}
+.qc-field{display:grid;gap:6px;margin-top:14px;font-size:14px}
+.qc-field[hidden]{display:none}
+.qc-field input,.qc-field select{width:100%;min-width:0;min-height:46px;padding:9px 12px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:16px}
+.qc-field [aria-invalid="true"]{border-color:var(--red)}
+.qc-dims{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.qc-result{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;background:#eae3d7}
+.qc-out{display:grid;gap:8px;margin-bottom:24px}
+.qc-out small,.qc-note{font-size:14px;color:var(--muted)}
+.qc-out strong{font-size:clamp(30px,4vw,52px);font-weight:500;line-height:1.1;color:var(--brown)}
+.qc-note{margin:14px 0 0}
+@media (max-width:760px){
   .qc{grid-template-columns:1fr}
-  .qc-view{order:-1;min-height:0;aspect-ratio:4/3}
-  .qc-side{padding:24px 20px 28px}
-  .qc-row{grid-template-columns:1fr;gap:8px}
-  .qc-l{padding-top:0}
-  .qc-side .btn{align-self:stretch}
+  .qc-result{border-top:1px solid var(--line)}
 }
 
 /* ───── Footer: link columns to the right, and CARPENTRY across the full width at the bottom ───── */
@@ -1748,6 +1729,7 @@ section.intro{padding-top:clamp(36px,4vw,64px)}
 .svc:hover .svc__name,.svc:focus-visible .svc__name{text-shadow:none}
 .svc:focus-visible{outline:2px solid var(--brown);outline-offset:-2px}
 /* arriving: the panels open from the top, one after another */
+#svcGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .svc-grid.wait .svc{clip-path:inset(0 0 100% 0);transition:clip-path 1.4s var(--ease)}
 .svc-grid.wait .svc:nth-child(2){transition-delay:.18s}
 .svc-grid.wait .svc:nth-child(3){transition-delay:.36s}
@@ -1759,7 +1741,7 @@ section.intro{padding-top:clamp(36px,4vw,64px)}
   .svc:nth-child(2){border-right:0}
 }
 @media (max-width:600px){
-  .svc-grid{grid-template-columns:1fr}
+  .svc-grid,#svcGrid{grid-template-columns:1fr}
   .svc{min-height:70vh;border-right:0}
 }
 /* where there is no pointer to hover with, the words are always shown over a lighter wash */
@@ -1855,8 +1837,8 @@ body.page-carpentry main > section.chero{padding-top:0}
 }
 
 /* ───── Colour chooser: swatch cards (the colour with its code, a thin line, the name and a note) ───── */
-.swatchrow,.qc-sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px;min-height:0}
-.swatchrow .sw,.qc-sw .sw{display:flex;flex-direction:column;align-items:stretch;gap:0;min-width:0;padding:0;border:1px solid var(--line);background:#FAF8F3;color:var(--ink);
+.swatchrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px;min-height:0}
+.swatchrow .sw{display:flex;flex-direction:column;align-items:stretch;gap:0;min-width:0;padding:0;border:1px solid var(--line);background:#FAF8F3;color:var(--ink);
   font:inherit;font-size:inherit;font-weight:400;text-align:left;cursor:pointer;
   transition:border-color .3s var(--ease),box-shadow .3s var(--ease),transform .5s var(--ease)}
 .sw-c{position:relative;display:block;aspect-ratio:1/.92}
@@ -1866,22 +1848,13 @@ body.page-carpentry main > section.chero{padding-top:0}
 .sw-m b{font:500 10.5px/1.25 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.03em;color:var(--ink);transition:color .3s var(--ease)}
 .sw-m small{font:400 9.5px/1.35 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.02em;color:var(--muted)}
 .sw .ctag{margin:2px 0 0;font:500 8.5px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--brown)}
-@media (hover:hover){.swatchrow .sw:hover,.qc-sw .sw:hover{border-color:var(--brown);transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(60,40,10,.45)}}
-.swatchrow .sw[aria-pressed="true"],.qc-sw .sw[aria-pressed="true"]{border-color:var(--brown);box-shadow:0 0 0 1px var(--brown);color:var(--ink);font-weight:400}
+@media (hover:hover){.swatchrow .sw:hover{border-color:var(--brown);transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(60,40,10,.45)}}
+.swatchrow .sw[aria-pressed="true"]{border-color:var(--brown);box-shadow:0 0 0 1px var(--brown);color:var(--ink);font-weight:400}
 .sw[aria-pressed="true"] .sw-m b{color:var(--brown)}
 .sw:focus-visible{outline:2px solid var(--brown);outline-offset:2px}
 /* Home's small calculator: the same cards, smaller, without the note so it still fits on one screen */
-.qc-sw{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:520px}
-.qc-sw .sw-c{aspect-ratio:1/.74}
-.qc-sw .sw-hex{left:7px;top:7px;font-size:8px}
-.qc-sw .sw-m{padding:7px 7px 8px}
-.qc-sw .sw-m b{font-size:9.5px}
-.qc-sw .sw-m small,.qc-sw .ctag{display:none}
 @media (max-width:520px){
   .swatchrow{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-  .qc-sw{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-  .qc-sw .sw-hex{display:none}
-  .qc-sw .sw-m b{font-size:8.5px}
 }
 
 /* ───── Reviews: round avatars, and the Hometrust and Qanvast logos beside Google's ───── */

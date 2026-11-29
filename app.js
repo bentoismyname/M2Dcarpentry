@@ -487,7 +487,7 @@ if ($("#quoteForm")) {
   const qs = new URLSearchParams(location.search);
   if (qs.get("need")) setNeed(qs.get("need"));
   if (qs.get("door")) { setNeed("Doors"); $("#bNotes").value = "Door type: " + qs.get("door") + ". Opening size (W × H mm) and how many doors: "; }
-  if (qs.get("price")) addEventListener("DOMContentLoaded", () => { if (window.M2DCalc) M2DCalc.setItem(qs.get("price")); });
+  if (qs.get("price")) addEventListener("DOMContentLoaded", () => { if (window.M2DCalc) M2DCalc.setItem(qs.get("price"), { width: qs.get("width"), height: qs.get("height"), finish: qs.get("finish") }); });
 } else {
   $$("a[data-need]").forEach((l) => { l.href = "carpentry.html?need=" + encodeURIComponent(l.dataset.need) + "#quote"; });
   $$("a[data-door]").forEach((l) => { l.href = "carpentry.html?door=" + encodeURIComponent(l.dataset.door) + "#quote"; });
@@ -701,18 +701,6 @@ route(); // open straight onto a piece when the address names one
   requestAnimationFrame(step);
 })();
 
-/* The calculator's 3D preview is a large file, so it loads only when the calculator is near. */
-try {
-  const io = new IntersectionObserver((es) => {
-    if (!es.some((x) => x.isIntersecting)) return;
-    io.disconnect();
-    const s = document.createElement("script"); s.src = "m2d3d.js?v=12";
-    s.onload = () => window.M2DCalc && M2DCalc.recalc();
-    document.body.appendChild(s);
-  }, { rootMargin: "1200px 0px" });
-  io.observe($("#calc"));
-} catch (e) {}
-
 /* ═════ Words ease in as they scroll into view ═════
    Headings, paragraphs, buttons, list items and pictures in the text sections rise a little and fade in,
    each a beat after the one before. The class is taken off again afterwards so hover effects work as normal.
@@ -875,74 +863,64 @@ addEventListener("pageshow", () => $$(".veil").forEach((v) => v.remove())); // c
   steps.forEach((s) => io.observe(s));
 })();
 
-/* ═════ Home: the small price calculator ═════
-   Piece, width and colour on the left; the live 3D preview and the price follow. The sums are Ben's own (calc.js),
-   and both that file and the 3D drawing code load only when this part of the page is near. */
+/* Home price estimate. The detailed calculator uses the same rates. */
 (function quickCalc() {
   const box = $("#quick");
   if (!box) return;
-  const cv = $("#qcCanvas"), FT = 304.8;
-  const load = (src) => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.body.appendChild(s); });
-  let item = "wardrobe", ft = 8, col = "oak", studio = null, timer = 0, shown = "";
-  const COLS = ["oak", "walnut", "teak", "blackteak", "flat"];
-  const paint = () => {
-    const M = window.M2DPrice;
-    if (!M) return;
-    const it = M.PRICING.items[item], W = ft * FT, r = M.quick(item, W, it.H, col);
-    $("#qcPrice").textContent = `${money(r.lo)} – ${money(r.hi)}`;
-    $("#qcSub").textContent = it.unit === "sqft" ? `${it.label}, ${r.qty} sq ft` : `${it.label}, ${r.ft} ft run`;
-    $("#qcSize").textContent = Math.round(W).toLocaleString("en-SG") + " mm wide";
-    $("#qcMore").href = "carpentry.html?price=" + item + "#calc";
-    $$("#qcItems button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.item === item));
-    $$("#qcWidths button").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.ft === ft));
-    $$("#qcCols button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.col === col));
-    if (!studio) return;
-    try {
-      if (shown !== item) { studio.resetView(); shown = item; }
-      const [name, opts] = M.view(item, W, it.H, r.v);
-      studio.show(name, opts, col);
-      clearTimeout(timer); studio.quickTo(cv); timer = setTimeout(() => studio.progressive(cv, 12), 120);
-    } catch (e) {}
-  };
-  const widths = () => {
-    const it = window.M2DPrice.PRICING.items[item];
-    $("#qcWidths").innerHTML = it.presets.map((f) => `<button type="button" data-ft="${f}">${f} ft</button>`).join("");
-    ft = it.presets.reduce((a, b) => (Math.abs(b * FT - it.W) < Math.abs(a * FT - it.W) ? b : a)); // start at the usual width
-  };
-  const start = async () => {
-    try { await load("calc.js?v=" + (document.querySelector('script[src^="app.js"]') || { src: "" }).src.split("v=")[1]); } catch (e) { return; }
-    const M = window.M2DPrice;
-    if (!M) return;
-    $("#qcItems").innerHTML = Object.entries(M.PRICING.items).map(([k, it]) => `<button type="button" data-item="${k}">${it.label}</button>`).join("");
-    $("#qcCols").innerHTML = COLS.map((c) => M.swatch(c, c === col)).join("");
-    widths(); paint();
-    box.addEventListener("click", (e) => {
-      const b = e.target.closest("button");
-      if (!b) return;
-      if (b.dataset.item) { item = b.dataset.item; widths(); }
-      else if (b.dataset.ft) ft = +b.dataset.ft;
-      else if (b.dataset.col) col = b.dataset.col;
-      else return;
-      paint();
-    });
-    try {
-      if (!window.M2D3D) await load("m2d3d.js?v=12");
-      const sharp = (devicePixelRatio || 1) > 1 && !matchMedia("(pointer:coarse)").matches, off = document.createElement("canvas");
-      cv.width = sharp ? 1280 : 960; cv.height = sharp ? 960 : 720;
-      studio = M2D3D.createStudio(off, cv.width, cv.height, { shadow: 2048, ao: !matchMedia("(pointer:coarse)").matches });
-      let drag = null;
-      cv.addEventListener("pointerdown", (e) => { drag = { x: e.clientX, y: e.clientY }; cv.setPointerCapture(e.pointerId); });
-      cv.addEventListener("pointermove", (e) => { if (!drag) return; studio.orbit(-(e.clientX - drag.x) * 0.35, (e.clientY - drag.y) * 0.15); drag = { x: e.clientX, y: e.clientY }; studio.quickTo(cv); });
-      const up = () => { if (drag) { drag = null; studio.progressive(cv, 12); } };
-      cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
-      box.classList.add("ready");
-      paint();
-    } catch (e) {}
-  };
-  try {
-    const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { io.disconnect(); start(); } }, { rootMargin: "1400px 0px" });
-    io.observe(box);
-  } catch (e) { start(); }
+  const piece = $("#qcItems"), width = $("#qcWidth"), height = $("#qcHeight");
+  const finish = $("#qcFinish"), price = $("#qcPrice"), summary = $("#qcSub");
+  const more = $("#qcMore"), detailed = more.href;
+  const pricing = window.M2DPrice;
+  if (!pricing) {
+    summary.textContent = "The quick calculator is unavailable. Try the detailed calculator.";
+    return;
+  }
+
+  const { items, colours } = pricing.PRICING;
+  piece.innerHTML = Object.entries(items).map(([key, item]) => `<option value="${key}">${item.label}</option>`).join("");
+  finish.innerHTML = colours.map(key => `<option value="${key}">${pricing.FIN[key].name}</option>`).join("");
+  [piece, width, height, finish].forEach(field => { field.disabled = false; });
+
+  function updatePrice() {
+    const item = items[piece.value];
+    const invalid = !width.validity.valid ? width : !height.disabled && !height.validity.valid ? height : null;
+    width.setAttribute("aria-invalid", invalid === width);
+    height.setAttribute("aria-invalid", invalid === height);
+
+    const params = new URLSearchParams({ price: piece.value, finish: finish.value });
+    const url = new URL(detailed);
+    if (invalid) {
+      price.textContent = "—";
+      const dimension = invalid === width ? "width" : "height";
+      summary.textContent = `Enter a ${dimension} from 300 to ${Number(invalid.max).toLocaleString("en-SG")} mm.`;
+    } else {
+      const result = pricing.quick(piece.value, width.valueAsNumber, height.valueAsNumber, finish.value);
+      price.textContent = `${money(result.lo)} – ${money(result.hi)}`;
+      summary.textContent = item.fixedH
+        ? `${item.label} · ${width.valueAsNumber.toLocaleString("en-SG")} mm wide`
+        : `${item.label} · ${width.valueAsNumber.toLocaleString("en-SG")} × ${height.valueAsNumber.toLocaleString("en-SG")} mm`;
+      params.set("width", width.value);
+      if (!item.fixedH) params.set("height", height.value);
+    }
+    url.search = params;
+    more.href = url.href;
+  }
+
+  function selectPiece() {
+    const item = items[piece.value];
+    width.value = item.W;
+    height.value = item.H;
+    height.disabled = !!item.fixedH;
+    $("#qcHeightField").hidden = height.disabled;
+    updatePrice();
+  }
+
+  piece.addEventListener("change", selectPiece);
+  finish.addEventListener("change", updatePrice);
+  [width, height].forEach(field => field.addEventListener("input", updatePrice));
+  piece.value = "wardrobe";
+  finish.value = "oak";
+  selectPiece();
 })();
 
 /* Footer: the big word is sized so it runs exactly from one side of the footer to the other. */
@@ -954,10 +932,10 @@ addEventListener("pageshow", () => $$(".veil").forEach((v) => v.remove())); // c
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 })();
 
-/* Home, the four divisions: the panels open one after another, left to right, when they scroll into view. */
+/* Home divisions: the panels open one after another, left to right, when they scroll into view. */
 (function divisions() {
   if (reduce || !("IntersectionObserver" in window)) return;
-  $$(".svc-grid").forEach((grid) => { // Home's four divisions and the Carpentry page's four doors
+  $$(".svc-grid").forEach((grid) => { // Home's divisions and the Carpentry page's four doors
     grid.classList.add("wait");
     const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { grid.classList.add("in"); io.disconnect(); } }, { rootMargin: "0px 0px -14% 0px", threshold: 0.12 });
     io.observe(grid);

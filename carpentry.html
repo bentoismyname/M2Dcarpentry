@@ -12,8 +12,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap">
-<link rel="stylesheet" href="calc.css?v=141">
-<link rel="stylesheet" href="style.css?v=141">
+<link rel="stylesheet" href="calc.css?v=142">
+<link rel="stylesheet" href="style.css?v=142">
 <script>(function(d){if(window.IntersectionObserver&&!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("rv-pre");setTimeout(function(){d.classList.remove("rv-pre")},2500)}})(document.documentElement)</script>
 </head>
 <body class="page-carpentry">
@@ -79,7 +79,7 @@
         <p class="lede">We make the doors too: solid core laminated doors and their frames, built to the opening on site and finished to match your carpentry.</p>
       </div>
     </div>
-    <!-- The four kinds of door, as tall photo panels like the "four divisions" on Home: pointing at one brings up its
+    <!-- The four kinds of door, as tall photo panels like the division panels on Home: pointing at one brings up its
          second photo, a brown wash, the words and the "Ask about" link; on phones the words are always shown.
          The photos are from the door maker's own Instagram (jack_minimalistdoor), without people. -->
     <div class="svc-grid svc-grid--doors" id="doorGrid">
@@ -129,12 +129,12 @@
         <div>
           <p class="eyebrow">Price estimate</p><h2>Price your <em>carpentry.</em></h2>
         </div>
-        <p class="lede">Choose a piece, key in the size and pick your options. The price and the preview update as you go.</p>
+        <p class="lede">Choose a piece and enter its size to see a live estimate. Open the options or finish settings to refine it.</p>
       </div>
       <div class="est2">
         <div>
-          <div class="step"><div class="step-h"><span class="sn">01</span><h3>Choose a piece</h3></div><div class="tiles" id="estItems" role="group" aria-label="Carpentry piece"></div></div>
-          <div class="step"><div class="step-h"><span class="sn">02</span><h3>Size</h3><small id="eSizeHint"></small></div>
+          <div class="step"><div class="step-h"><h3>Choose a piece</h3></div><div class="tiles" id="estItems" role="group" aria-label="Carpentry piece"></div></div>
+          <div class="step"><div class="step-h"><h3>Size</h3><small id="eSizeHint"></small></div>
             <div class="dims">
               <div class="field"><label for="eW">Width</label><input type="text" id="eW" inputmode="decimal"></div>
               <div class="field" id="eHField"><label for="eH">Height</label><input type="text" id="eH" inputmode="decimal"></div>
@@ -144,24 +144,22 @@
             <p class="std-note" id="eStd"></p>
             <div class="est-err" id="eErr" role="alert"></div>
           </div>
-          <div class="step"><div class="step-h"><span class="sn">03</span><h3>Options</h3></div><div id="estOpts"></div></div>
-          <div class="step"><div class="step-h"><span class="sn">04</span><h3>Surface and colour</h3></div>
+          <details class="step est-settings" id="eOptions"><summary>Build options and add-ons</summary><div id="estOpts"></div></details>
+          <details class="step est-settings"><summary>Surface and finish</summary>
             <div class="og"><div class="og-l">Surface <em>(laminate is the base price)</em></div><div class="chipset" id="eMat"></div></div>
             <div class="og"><div class="og-l">Laminate type <em id="eColName"></em></div><div class="swatchrow" id="eCol"></div></div>
-          </div>
+          </details>
         </div>
-        <aside class="est-card" aria-live="polite">
-          <div class="viz" id="eDraw"></div>
+        <aside class="est-card">
           <div class="body">
-            <div class="est-label">Estimated price</div>
-            <div class="est-price" id="ePrice"></div>
-            <div class="est-sub" id="eSub"></div>
-            <details class="est-more"><summary>How we worked it out</summary><dl class="summary-list" id="eBreak"></dl>
+            <div class="est-label">Estimated price · SGD before GST</div>
+            <div role="status"><div class="est-price" id="ePrice"></div><div class="est-sub" id="eSub"></div></div>
+            <details class="est-more"><summary>Estimate details</summary><dl class="summary-list" id="eBreak"></dl>
   <ul class="included"><li>Made in Singapore</li><li>Site measurement</li><li>Delivery and installation</li><li>Soft-close hinges</li><li>1-year warranty</li></ul>
             </details>
             <button class="btn block" id="eQuote">Get an exact quote for this</button>
             <a class="btn ghost block" id="eWa" href="#" target="_blank" rel="noopener" style="margin-top:10px;justify-content:center">Or send this estimate on WhatsApp</a>
-            <p class="est-note">An estimate before GST. Your final price is confirmed after we measure on site.</p>
+            <p class="est-note">Your final price is confirmed after we measure on site.</p>
           </div>
         </aside>
       </div>
@@ -225,9 +223,7 @@
       <div class="foot-about">
         <a class="foot-logo" href="index.html" aria-label="M2D Renovation and Carpentry, home"><img src="assets/m2d-renovation-carpentry.svg" alt="M2D Renovation and Carpentry" width="131" height="68" loading="lazy"></a>
         <p>Furniture and bespoke carpentry, made in Singapore by a second-generation workshop. Part of M2D. CaseTrust accredited · HDB &amp; BCA licensed.</p>
-        <!-- M2D's four divisions, one under another, each with its own colour, as in M2D's footer.
-             Orange opens m2decor.com, red opens benjamintoh.com, brown is our own Carpentry page. -->
-        <div class="foot-divs"><a href="https://www.m2decor.com/" target="_blank" rel="noopener"><i style="background:#E37F32"></i>Interior Design &amp; Consultancy</a><a href="carpentry.html"><i style="background:#6B4A14"></i>Renovation &amp; Carpentry</a><a href="https://www.benjamintoh.com/" target="_blank" rel="noopener"><i style="background:#B3422D"></i>Interior Design Workshop</a><span><i style="background:#1F4A3C"></i>Handyman &amp; Home Repair</span></div>
+        <div class="foot-divs"><a href="https://www.m2decor.com/" target="_blank" rel="noopener"><i style="background:#E37F32"></i>Interior Design &amp; Consultancy</a><a href="carpentry.html"><i style="background:#6B4A14"></i>Renovation &amp; Carpentry</a><span><i style="background:#1F4A3C"></i>Handyman &amp; Home Repair</span></div>
       </div>
       <nav aria-label="Information"><h4>Information</h4><ul><li><a href="index.html">Home</a></li><li><a href="shop.html">Shop</a></li><li><a href="carpentry.html">Carpentry</a></li><li><a href="about.html">Our story</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact us</a></li></ul></nav>
       <div><h4>Contact us</h4><ul>
@@ -272,7 +268,7 @@
 </aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=141"></script>
-<script src="calc.js?v=141"></script>
+<script src="app.js?v=142"></script>
+<script src="calc.js?v=142"></script>
 </body>
 </html>

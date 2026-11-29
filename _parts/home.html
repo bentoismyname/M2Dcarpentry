@@ -104,23 +104,26 @@
   <!-- ───── Quick price ───── -->
   <section class="block" id="price">
     <div class="wrap">
-      <!-- Quick price: a small version of the price calculator that fits on one screen. Choices on the left,
-           the live 3D preview on the right. The prices come from Ben's own price table (calc.js); app.js fills in
-           the choices. The button carries the chosen piece over to the full calculator on the Carpentry page. -->
       <div class="qc" id="quick">
         <div class="qc-side">
           <p class="eyebrow">Price estimate</p>
           <h2>Price your <em>carpentry.</em></h2>
-          <div class="qc-row"><span class="qc-l">Piece</span><div class="qc-chips" id="qcItems"></div></div>
-          <div class="qc-row"><span class="qc-l">Width</span><div class="qc-chips" id="qcWidths"></div></div>
-          <div class="qc-row"><span class="qc-l">Colour</span><div class="qc-sw" id="qcCols"></div></div>
-          <div class="qc-out" aria-live="polite"><small>Estimated price</small><strong id="qcPrice">&nbsp;</strong><span id="qcSub">&nbsp;</span></div>
-          <a class="btn" id="qcMore" href="carpentry.html#calc">Try the full calculator</a>
-          <p class="qc-note">An estimate before GST. Your final price is confirmed after we measure on site.</p>
+          <p class="qc-intro">Choose a piece and enter rough measurements to see your estimated price.</p>
+          <label class="qc-field">Carpentry piece<select id="qcItems" disabled></select></label>
+          <div class="qc-dims">
+            <label class="qc-field">Width (mm)<input id="qcWidth" type="number" inputmode="numeric" min="300" max="12000" required disabled></label>
+            <label class="qc-field" id="qcHeightField">Height (mm)<input id="qcHeight" type="number" inputmode="numeric" min="300" max="3600" required disabled></label>
+          </div>
+          <label class="qc-field">Finish<select id="qcFinish" disabled></select></label>
         </div>
-        <div class="qc-view">
-          <canvas id="qcCanvas" width="960" height="720" role="img" aria-label="Preview of the piece. Drag to rotate."></canvas>
-          <span class="qc-tag l" id="qcSize"></span><span class="qc-tag r">Drag to rotate</span>
+        <div class="qc-result">
+          <div class="qc-out" role="status">
+            <small>Estimated price · SGD before GST</small>
+            <strong id="qcPrice">—</strong>
+            <span id="qcSub">Loading calculator…</span>
+          </div>
+          <a class="btn" id="qcMore" href="carpentry.html#calc">Customise your estimate</a>
+          <p class="qc-note">Your final price is confirmed after we measure on site.</p>
         </div>
       </div>
     </div>
@@ -159,17 +162,15 @@
     </div>
   </section>
 
-  <!-- ───── M2D's four divisions, as on m2decor.com/services. Pointing at a panel shows its second photo, a wash of
-       that division's own colour, and a few words. The words, colours and photos are M2D's own.
-       Interior Design opens m2decor.com, the Workshop opens benjamintoh.com, and Carpentry is this site. ───── -->
+  <!-- M2D divisions -->
   <section class="block divs" id="divisions">
     <div class="wrap">
       <div class="sec-head">
         <div>
           <p class="eyebrow">Part of M2D</p>
-          <h2>Four divisions, <em>one roof.</em></h2>
+          <h2>Three divisions, <em>one roof.</em></h2>
         </div>
-        <p class="lede">Design, renovation and carpentry by our own crew, a workshop that builds what the design needs, and a handyman team that stays after the handover.</p>
+        <p class="lede">Design, renovation and carpentry by our own crew, plus a handyman team that stays after the handover.</p>
       </div>
     </div>
     <div class="svc-grid" id="svcGrid">
@@ -199,15 +200,6 @@
         <span class="svc__text">After the handover, we stay. Touch-ups, repairs, re-fits and small works for homes we built and homes we did not.</span>
         <span class="svc__name"><span>Handyman</span><span>&amp; Home Repair</span></span>
       </div>
-      <a class="svc" href="https://www.benjamintoh.com/" target="_blank" rel="noopener" style="--c:#B3422D">
-        <img class="svc__img" src="assets/divisions/workshop-ben2.jpg" alt="Interior Design Workshop" loading="lazy">
-        <img class="svc__img svc__img--hover" src="assets/divisions/workshop-teach.jpg" alt="" loading="lazy">
-        <span class="svc__tint"></span>
-        <span class="svc__logo"><img src="assets/m2d-mark.svg" alt="M2D"><span>Interior Design<br>Workshop</span></span>
-        <span class="svc__text">Bespoke built-ins, feature walls and furniture made to drawing. Where a design needs a piece that does not exist yet, the workshop makes it.</span>
-        <span class="svc__more">Visit benjamintoh.com <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
-        <span class="svc__name"><span>Interior Design</span><span>Workshop</span></span>
-      </a>
     </div>
   </section>
 

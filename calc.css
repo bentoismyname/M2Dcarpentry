@@ -42,14 +42,6 @@ form .field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
 .swatchrow button[aria-pressed="true"] i{box-shadow:0 0 0 2px var(--ink)}
 .swatchrow button[aria-pressed="true"]{color:var(--ink);font-weight:600}
 .est-card{border:1px solid var(--line);background:var(--paper);border-radius:4px;overflow:hidden}
-.est-card .viz{background:#EFECE6;border-bottom:1px solid var(--line)}
-.est-card .viz svg{width:100%;height:auto}
-.viz3d{position:relative;aspect-ratio:4/3;background:#EFECE6}
-.viz3d canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
-.viz3d canvas:active{cursor:grabbing}
-.dim3d,.hint3d{position:absolute;bottom:10px;font-size:12px;background:rgba(255,255,255,.88);padding:4px 9px;border-radius:999px;color:var(--ink)}
-.dim3d{left:10px}
-.hint3d{right:10px;color:var(--muted)}
 .ctag{font-size:10.5px;font-weight:600;color:var(--red);margin-top:-3px}
 .est-card .body{padding:24px 26px 26px}
 .est-label{font-size:13px;color:var(--muted)}
@@ -85,3 +77,10 @@ form .field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
 .hw>summary em{font-style:normal;font-weight:400;color:var(--muted);font-size:13px;margin-left:8px;margin-right:auto}
 .hw .og{padding:0 16px}
 .hw .og:last-child{padding-bottom:10px}
+
+.est-settings>summary{cursor:pointer;font-size:17px;font-weight:600}
+.est-settings[open]>summary{margin-bottom:16px}
+.est-settings[hidden],#eWa[hidden]{display:none}
+.est-sub{margin-bottom:16px}
+.est-more{margin-bottom:18px}
+.est-more summary{cursor:pointer}
