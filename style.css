@@ -1456,11 +1456,6 @@ html.tm-on .tm-row.in .tm-text > *,html.tm-on .tm-row.flip.in .tm-text > *{opaci
 .ctag{color:var(--brown)}
 /* the card on the right */
 .est-card{border:1px solid var(--line);border-radius:0 !important;background:var(--cream);overflow:hidden}
-.est-card .viz{border-bottom:0}
-.viz3d{aspect-ratio:auto;height:clamp(240px,41vh,440px);background:#E9E4DC}
-.viz3d canvas{object-fit:cover}
-.dim3d,.hint3d{border-radius:0 !important;bottom:14px;padding:6px 11px;font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;background:rgba(255,255,255,.92)}
-.dim3d{left:14px}.hint3d{right:14px}
 .est-card .body{background:var(--cream);padding:clamp(22px,2.2vw,32px)}
 .est-label{font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
 .est-price{margin:8px 0 6px;font-family:var(--font);font-size:clamp(34px,3.4vw,50px);font-weight:300;letter-spacing:-.02em;line-height:1.05;color:var(--brown)}
@@ -1477,9 +1472,6 @@ html.tm-on .tm-row.in .tm-text > *,html.tm-on .tm-row.flip.in .tm-text > *{opaci
 .est-note{font-size:12px}
 @media (min-width:901px){
   .est-card{position:sticky;top:96px}
-}
-@media (max-width:900px){
-  .viz3d{height:auto;aspect-ratio:4/3}
 }
 .est-more .included{margin:0 0 16px}
 
@@ -1665,14 +1657,16 @@ section.intro{padding-top:clamp(36px,4vw,64px)}
 }
 @media (prefers-reduced-motion:reduce){.art.drop{opacity:1;transform:none}}
 
-/* ───── Home: the small price calculator. Choices on the left, the 3D preview on the right; it fits on one screen ───── */
-.qc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);margin-top:16px;background:var(--cream)}
-.qc-side{display:flex;flex-direction:column;justify-content:center;padding:clamp(26px,3.2vw,54px)}
-.qc-side h2{margin:0 0 clamp(14px,2vh,26px);font-size:clamp(26px,3vw,44px)}
-.qc-row{display:grid;grid-template-columns:74px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
-.qc-l{padding-top:9px;font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-.qc-chips{display:flex;flex-wrap:wrap;gap:6px;min-height:36px}
-.qc-chips button{padding:8px 12px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:12.5px;line-height:1.3;cursor:pointer;
+/* ───── Home: the small price calculator, laid out like the full one on the Carpentry page:
+   the heading across the top, the choices on the left, the price card on the right. No picture. ───── */
+.qc{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(36px,4.4vw,80px);align-items:start}
+.qc-side{min-width:0}
+.qc-row{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;align-items:start;padding:20px 0;border-top:1px solid var(--line)}
+.qc-row:first-child{padding-top:0;border-top:0}
+.qc-row:last-child{padding-bottom:0}
+.qc-l{padding-top:13px;font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.qc-chips{display:flex;flex-wrap:wrap;gap:8px;min-height:42px}
+.qc-chips button{padding:10px 16px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:13.5px;font-weight:500;line-height:1.5;cursor:pointer;
   transition:background-color .25s var(--ease),border-color .25s var(--ease),color .25s var(--ease)}
 .qc-chips button:hover{border-color:var(--brown)}
 .qc-chips button[aria-pressed="true"]{background:var(--brown);border-color:var(--brown);color:#fff}
@@ -1682,26 +1676,25 @@ section.intro{padding-top:clamp(36px,4vw,64px)}
 .qc-sw button:hover i{box-shadow:0 0 0 1px var(--brown)}
 .qc-sw button[aria-pressed="true"]{color:var(--brown);font-weight:500}
 .qc-sw button[aria-pressed="true"] i{box-shadow:0 0 0 2px var(--brown)}
-.qc-out{display:flex;flex-direction:column;gap:5px;margin:4px 0 20px;padding-top:16px;border-top:1px solid var(--line)}
+/* the card on the right: the same card as the full calculator's */
+.qc-card{border:1px solid var(--line);background:var(--cream);padding:clamp(22px,2.2vw,32px)}
+.qc-out{display:flex;flex-direction:column}
 .qc-out small{font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
-.qc-out strong{font-size:clamp(30px,3.2vw,46px);font-weight:300;letter-spacing:-.02em;line-height:1.05;color:var(--brown)}
+.qc-out strong{margin:8px 0 6px;font-size:clamp(34px,3.4vw,50px);font-weight:300;letter-spacing:-.02em;line-height:1.05;color:var(--brown)}
 .qc-out span{font-size:13.5px;color:var(--muted)}
-.qc-side .btn{align-self:flex-start}
-.qc-note{margin:14px 0 0;font-size:12px;color:var(--muted)}
-.qc-view{position:relative;min-height:clamp(340px,60vh,600px);background:#E9E4DC;overflow:hidden}
-.qc-view canvas{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;cursor:grab;touch-action:pan-y;opacity:0;transition:opacity .8s var(--ease)}
-.qc.ready .qc-view canvas{opacity:1}
-.qc-view canvas:active{cursor:grabbing}
-.qc-tag{position:absolute;bottom:14px;padding:6px 11px;background:rgba(255,255,255,.92);font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
-.qc-tag.l{left:14px}.qc-tag.r{right:14px;color:var(--muted)}
-.qc-tag:empty{display:none}
+.qc-list{margin:20px 0;border-top:1px solid var(--line);font-size:14px}
+.qc-list div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.qc-list dt{color:var(--muted)}
+.qc-list dd{margin:0}
+.qc-card .btn.block{justify-content:space-between}
+.qc-note{margin:12px 0 0;font-size:12px;color:var(--muted)}
+@media (min-width:901px){
+  .qc-card{position:sticky;top:96px}
+}
 @media (max-width:900px){
-  .qc{grid-template-columns:1fr}
-  .qc-view{order:-1;min-height:0;aspect-ratio:4/3}
-  .qc-side{padding:24px 20px 28px}
-  .qc-row{grid-template-columns:1fr;gap:8px}
+  .qc{grid-template-columns:minmax(0,1fr);gap:28px}
+  .qc-row{grid-template-columns:1fr;gap:10px;padding:18px 0}
   .qc-l{padding-top:0}
-  .qc-side .btn{align-self:stretch}
 }
 
 /* ───── Footer: link columns to the right, and CARPENTRY across the full width at the bottom ───── */
@@ -1761,6 +1754,16 @@ section.intro{padding-top:clamp(36px,4vw,64px)}
 @media (max-width:600px){
   .svc-grid{grid-template-columns:1fr}
   .svc{min-height:70vh;border-right:0}
+}
+/* Home, while the Workshop panel is switched off: three panels side by side, one under another on phones */
+.svc-grid--3{grid-template-columns:repeat(3,1fr)}
+@media (max-width:1000px){
+  .svc-grid--3{grid-template-columns:repeat(3,1fr)}
+  .svc-grid--3 .svc:nth-child(2){border-right:1px solid rgba(255,255,255,.35)}
+}
+@media (max-width:600px){
+  .svc-grid--3{grid-template-columns:1fr}
+  .svc-grid--3 .svc:nth-child(2){border-right:0}
 }
 /* where there is no pointer to hover with, the words are always shown over a lighter wash */
 @media (hover:none){
@@ -1870,8 +1873,8 @@ body.page-carpentry main > section.chero{padding-top:0}
 .swatchrow .sw[aria-pressed="true"],.qc-sw .sw[aria-pressed="true"]{border-color:var(--brown);box-shadow:0 0 0 1px var(--brown);color:var(--ink);font-weight:400}
 .sw[aria-pressed="true"] .sw-m b{color:var(--brown)}
 .sw:focus-visible{outline:2px solid var(--brown);outline-offset:2px}
-/* Home's small calculator: the same cards, smaller, without the note so it still fits on one screen */
-.qc-sw{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:520px}
+/* Home's small calculator: the same cards, smaller, without the note */
+.qc-sw{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:560px}
 .qc-sw .sw-c{aspect-ratio:1/.74}
 .qc-sw .sw-hex{left:7px;top:7px;font-size:8px}
 .qc-sw .sw-m{padding:7px 7px 8px}
@@ -1906,7 +1909,7 @@ img.rc-g{display:block;object-fit:contain}
   .top .top-right{justify-self:end}
 }
 
-/* ───── Calculator on phones: one column (choices, then the preview and price). The two-column rule above was
+/* ───── Calculator on phones: one column (choices, then the price). The two-column rule above was
    overriding the phone layout, which squeezed everything into two narrow strips. ───── */
 @media (max-width:900px){
   .est2{grid-template-columns:minmax(0,1fr)}
@@ -2122,7 +2125,6 @@ section.why{padding:clamp(72px,9vw,140px) 0;background:var(--brown);color:#fff}
 .why h2{margin:14px 0 0;max-width:none;font-size:clamp(30px,4.2vw,60px);font-weight:300;line-height:1.05;letter-spacing:-.015em;color:#fff}
 .why .lede{margin:clamp(22px,2.6vw,36px) 0 0;max-width:520px;color:rgba(255,255,255,.85)}
 .why .counts{margin:clamp(48px,6vw,96px) 0 0;padding:0;background:none}
-#price .qc{margin-top:0}
 
 /* ───── FAQ, as on m2decor.com: larger heading, lighter questions, thin round plus buttons (brown when open) ───── */
 #faq .wrap.two{grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,110px)}

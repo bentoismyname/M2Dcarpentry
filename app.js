@@ -701,18 +701,6 @@ route(); // open straight onto a piece when the address names one
   requestAnimationFrame(step);
 })();
 
-/* The calculator's 3D preview is a large file, so it loads only when the calculator is near. */
-try {
-  const io = new IntersectionObserver((es) => {
-    if (!es.some((x) => x.isIntersecting)) return;
-    io.disconnect();
-    const s = document.createElement("script"); s.src = "m2d3d.js?v=12";
-    s.onload = () => window.M2DCalc && M2DCalc.recalc();
-    document.body.appendChild(s);
-  }, { rootMargin: "1200px 0px" });
-  io.observe($("#calc"));
-} catch (e) {}
-
 /* ═════ Words ease in as they scroll into view ═════
    Headings, paragraphs, buttons, list items and pictures in the text sections rise a little and fade in,
    each a beat after the one before. The class is taken off again afterwards so hover effects work as normal.
@@ -876,14 +864,14 @@ addEventListener("pageshow", () => $$(".veil").forEach((v) => v.remove())); // c
 })();
 
 /* ═════ Home: the small price calculator ═════
-   Piece, width and colour on the left; the live 3D preview and the price follow. The sums are Ben's own (calc.js),
-   and both that file and the 3D drawing code load only when this part of the page is near. */
+   Piece, width and colour on the left; the price card on the right follows. No picture of the piece.
+   The sums are Ben's own (calc.js), which loads only when this part of the page is near. */
 (function quickCalc() {
   const box = $("#quick");
   if (!box) return;
-  const cv = $("#qcCanvas"), FT = 304.8;
+  const FT = 304.8;
   const load = (src) => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.body.appendChild(s); });
-  let item = "wardrobe", ft = 8, col = "oak", studio = null, timer = 0, shown = "";
+  let item = "wardrobe", ft = 8, col = "oak";
   const COLS = ["oak", "walnut", "teak", "blackteak", "flat"];
   const paint = () => {
     const M = window.M2DPrice;
@@ -891,18 +879,13 @@ addEventListener("pageshow", () => $$(".veil").forEach((v) => v.remove())); // c
     const it = M.PRICING.items[item], W = ft * FT, r = M.quick(item, W, it.H, col);
     $("#qcPrice").textContent = `${money(r.lo)} – ${money(r.hi)}`;
     $("#qcSub").textContent = it.unit === "sqft" ? `${it.label}, ${r.qty} sq ft` : `${it.label}, ${r.ft} ft run`;
-    $("#qcSize").textContent = Math.round(W).toLocaleString("en-SG") + " mm wide";
+    $("#qcPiece").textContent = it.label;
+    $("#qcSize").textContent = `${ft} ft (${Math.round(W).toLocaleString("en-SG")} mm)`;
+    $("#qcCol").textContent = M.FIN[col].name;
     $("#qcMore").href = "carpentry.html?price=" + item + "#calc";
     $$("#qcItems button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.item === item));
     $$("#qcWidths button").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.ft === ft));
     $$("#qcCols button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.col === col));
-    if (!studio) return;
-    try {
-      if (shown !== item) { studio.resetView(); shown = item; }
-      const [name, opts] = M.view(item, W, it.H, r.v);
-      studio.show(name, opts, col);
-      clearTimeout(timer); studio.quickTo(cv); timer = setTimeout(() => studio.progressive(cv, 12), 120);
-    } catch (e) {}
   };
   const widths = () => {
     const it = window.M2DPrice.PRICING.items[item];
@@ -925,19 +908,6 @@ addEventListener("pageshow", () => $$(".veil").forEach((v) => v.remove())); // c
       else return;
       paint();
     });
-    try {
-      if (!window.M2D3D) await load("m2d3d.js?v=12");
-      const sharp = (devicePixelRatio || 1) > 1 && !matchMedia("(pointer:coarse)").matches, off = document.createElement("canvas");
-      cv.width = sharp ? 1280 : 960; cv.height = sharp ? 960 : 720;
-      studio = M2D3D.createStudio(off, cv.width, cv.height, { shadow: 2048, ao: !matchMedia("(pointer:coarse)").matches });
-      let drag = null;
-      cv.addEventListener("pointerdown", (e) => { drag = { x: e.clientX, y: e.clientY }; cv.setPointerCapture(e.pointerId); });
-      cv.addEventListener("pointermove", (e) => { if (!drag) return; studio.orbit(-(e.clientX - drag.x) * 0.35, (e.clientY - drag.y) * 0.15); drag = { x: e.clientX, y: e.clientY }; studio.quickTo(cv); });
-      const up = () => { if (drag) { drag = null; studio.progressive(cv, 12); } };
-      cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
-      box.classList.add("ready");
-      paint();
-    } catch (e) {}
   };
   try {
     const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { io.disconnect(); start(); } }, { rootMargin: "1400px 0px" });
@@ -1159,7 +1129,7 @@ addEventListener("pageshow", () => $$(".veil").forEach((v) => v.remove())); // c
 (function queueIn() {
   if (reduce || !("IntersectionObserver" in window)) return;
   const GROUPS = [
-    "#bespokeGrid", "#price .qc-side", "#price .qc-view", "#crew .crew-head",
+    "#bespokeGrid", "#price .sec-head", "#price .qc-side", "#price .qc-card", "#crew .crew-head",
     "#calc .sec-head", "#calc .est2 .step", "#calc .est2 > aside", "#quote .sec-head", "#quoteForm",
     ".tband .tband-bg", ".tband .tband-in", "#history .mag__logo", "#process .proc-step, #process .pstep", "#contact .contact__info", "#contact .cform",
     ".cl__text", ".foot-about", ".foot-top > nav", ".foot-top > div:not(.foot-about):not(.foot-divs)", ".foot-bot",

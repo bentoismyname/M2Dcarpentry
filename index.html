@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap">
 <script>if(!location.hash&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("pre-on")</script>
-<link rel="stylesheet" href="style.css?v=141">
+<link rel="stylesheet" href="style.css?v=142">
 <script>(function(d){if(window.IntersectionObserver&&!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("rv-pre");setTimeout(function(){d.classList.remove("rv-pre")},2500)}})(document.documentElement)</script>
 </head>
 <body class="page-home">
@@ -166,24 +166,32 @@
   <!-- ───── Quick price ───── -->
   <section class="block" id="price">
     <div class="wrap">
-      <!-- Quick price: a small version of the price calculator that fits on one screen. Choices on the left,
-           the live 3D preview on the right. The prices come from Ben's own price table (calc.js); app.js fills in
-           the choices. The button carries the chosen piece over to the full calculator on the Carpentry page. -->
+      <!-- Quick price: a small version of the price calculator, laid out like the full one on the Carpentry page:
+           the heading across the top, the choices on the left, the price card on the right. No picture of the piece.
+           The prices come from Ben's own price table (calc.js); app.js fills in the choices. The button carries
+           the chosen piece over to the full calculator on the Carpentry page. -->
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Price estimate</p><h2>Price your <em>carpentry.</em></h2>
+        </div>
+        <p class="lede">Choose a piece, a width and a colour. The price updates as you go.</p>
+      </div>
       <div class="qc" id="quick">
         <div class="qc-side">
-          <p class="eyebrow">Price estimate</p>
-          <h2>Price your <em>carpentry.</em></h2>
           <div class="qc-row"><span class="qc-l">Piece</span><div class="qc-chips" id="qcItems"></div></div>
           <div class="qc-row"><span class="qc-l">Width</span><div class="qc-chips" id="qcWidths"></div></div>
           <div class="qc-row"><span class="qc-l">Colour</span><div class="qc-sw" id="qcCols"></div></div>
-          <div class="qc-out" aria-live="polite"><small>Estimated price</small><strong id="qcPrice">&nbsp;</strong><span id="qcSub">&nbsp;</span></div>
-          <a class="btn" id="qcMore" href="carpentry.html#calc">Try the full calculator</a>
+        </div>
+        <aside class="qc-card" aria-live="polite">
+          <div class="qc-out"><small>Estimated price</small><strong id="qcPrice">&nbsp;</strong><span id="qcSub">&nbsp;</span></div>
+          <dl class="qc-list">
+            <div><dt>Piece</dt><dd id="qcPiece">&nbsp;</dd></div>
+            <div><dt>Width</dt><dd id="qcSize">&nbsp;</dd></div>
+            <div><dt>Colour</dt><dd id="qcCol">&nbsp;</dd></div>
+          </dl>
+          <a class="btn block" id="qcMore" href="carpentry.html#calc">Try the full calculator</a>
           <p class="qc-note">An estimate before GST. Your final price is confirmed after we measure on site.</p>
-        </div>
-        <div class="qc-view">
-          <canvas id="qcCanvas" width="960" height="720" role="img" aria-label="Preview of the piece. Drag to rotate."></canvas>
-          <span class="qc-tag l" id="qcSize"></span><span class="qc-tag r">Drag to rotate</span>
-        </div>
+        </aside>
       </div>
     </div>
   </section>
@@ -221,20 +229,23 @@
     </div>
   </section>
 
-  <!-- ───── M2D's four divisions, as on m2decor.com/services. Pointing at a panel shows its second photo, a wash of
+  <!-- ───── M2D's divisions, as on m2decor.com/services. Pointing at a panel shows its second photo, a wash of
        that division's own colour, and a few words. The words, colours and photos are M2D's own.
-       Interior Design opens m2decor.com, the Workshop opens benjamintoh.com, and Carpentry is this site. ───── -->
+       Interior Design opens m2decor.com and Carpentry is this site.
+       THREE panels for now: the Interior Design Workshop panel is switched off further down until Ben has it ready.
+       To bring it back: remove the comment marks around it, take "svc-grid--3" off the grid, and put the heading
+       back to "Four divisions" with the workshop line in the sentence beside it. ───── -->
   <section class="block divs" id="divisions">
     <div class="wrap">
       <div class="sec-head">
         <div>
           <p class="eyebrow">Part of M2D</p>
-          <h2>Four divisions, <em>one roof.</em></h2>
+          <h2>Three divisions, <em>one roof.</em></h2>
         </div>
-        <p class="lede">Design, renovation and carpentry by our own crew, a workshop that builds what the design needs, and a handyman team that stays after the handover.</p>
+        <p class="lede">Design, renovation and carpentry by our own crew, and a handyman team that stays after the handover.</p>
       </div>
     </div>
-    <div class="svc-grid" id="svcGrid">
+    <div class="svc-grid svc-grid--3" id="svcGrid">
       <a class="svc" href="https://www.m2decor.com/" target="_blank" rel="noopener" style="--c:#E37F32">
         <img class="svc__img" src="assets/portfolio/strathmore/01.jpg" alt="Interior Design and Consultancy" loading="lazy">
         <img class="svc__img svc__img--hover" src="assets/portfolio/japandi/07.jpg" alt="" loading="lazy">
@@ -261,6 +272,7 @@
         <span class="svc__text">After the handover, we stay. Touch-ups, repairs, re-fits and small works for homes we built and homes we did not.</span>
         <span class="svc__name"><span>Handyman</span><span>&amp; Home Repair</span></span>
       </div>
+      <!-- Interior Design Workshop: switched off for now (see the note above this section)
       <a class="svc" href="https://www.benjamintoh.com/" target="_blank" rel="noopener" style="--c:#B3422D">
         <img class="svc__img" src="assets/divisions/workshop-ben2.jpg" alt="Interior Design Workshop" loading="lazy">
         <img class="svc__img svc__img--hover" src="assets/divisions/workshop-teach.jpg" alt="" loading="lazy">
@@ -270,6 +282,7 @@
         <span class="svc__more">Visit benjamintoh.com <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
         <span class="svc__name"><span>Interior Design</span><span>Workshop</span></span>
       </a>
+      -->
     </div>
   </section>
 
@@ -396,6 +409,6 @@
 </aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=141"></script>
+<script src="app.js?v=142"></script>
 </body>
 </html>
