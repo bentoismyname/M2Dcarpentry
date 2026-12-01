@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /_parts/
+
+Sitemap: https://www.m2dcarpentry.com/sitemap.xml
