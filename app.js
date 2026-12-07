@@ -372,7 +372,7 @@ const asset = (s) => (typeof A === "function" ? A(s) : s); // the one-file copy 
 
 // Shop hero: a short film of daylight coming in from the window plays when the page opens, then hands over
 // to the photo. Big screens get the 4K film, phones the lighter one. If the film cannot start (some phones block
-// it in low power mode, or the connection is slow) the light drawn in CSS runs instead. shop.html?light=code shows that one.
+// it in low power mode, or the connection is slow) the light drawn in CSS runs instead. shop?light=code shows that one.
 (function shopLight() {
   const plate = $(".sh-plate");
   if (!plate) return;
@@ -419,7 +419,7 @@ const TYPES = ["Everything", "Dining tables", "Coffee tables", "Coffee sets", "C
 const QUICK = ["Dining table", "Coffee table", "TV console", "Cabinet", "Stone top"];
 let type = "Everything", find = "";
 const qtyPick = {}; // quantity chosen for each piece before it is added
-const ITEM = $("#item") ? "" : "shop.html"; // a piece's own page lives on the Shop page
+const ITEM = $("#item") ? "" : "shop"; // a piece's own page lives on the Shop page
 const qtyHTML = (id) => `<div class="qty"><button type="button" data-q="${id}" data-d="-1" aria-label="Fewer">−</button><output data-qo="${id}">${qtyPick[id] || 1}</output><button type="button" data-q="${id}" data-d="1" aria-label="More">+</button></div>`;
 // A tile is a link to the piece (square room picture, then type, name and price) with a bare cart icon
 // at the top right of the picture. The icon adds one to the cart without leaving the page.
@@ -544,8 +544,8 @@ if ($("#quoteForm")) {
   if (qs.get("door")) { setNeed("Doors"); $("#bNotes").value = "Door type: " + qs.get("door") + ". Opening size (W × H mm) and how many doors: "; }
   if (qs.get("price")) addEventListener("DOMContentLoaded", () => { if (window.M2DCalc) M2DCalc.setItem(qs.get("price")); });
 } else {
-  $$("a[data-need]").forEach((l) => { l.href = "carpentry.html?need=" + encodeURIComponent(l.dataset.need) + "#quote"; });
-  $$("a[data-door]").forEach((l) => { l.href = "carpentry.html?door=" + encodeURIComponent(l.dataset.door) + "#quote"; });
+  $$("a[data-need]").forEach((l) => { l.href = "carpentry?need=" + encodeURIComponent(l.dataset.need) + "#quote"; });
+  $$("a[data-door]").forEach((l) => { l.href = "carpentry?door=" + encodeURIComponent(l.dataset.door) + "#quote"; });
 }
 
 const TICK = ["Made in Singapore", "Built to order", "Site measurement", "Delivery and installation", "Soft-close hinges", "1-year warranty"];
@@ -567,7 +567,7 @@ function renderCart() {
   $("#cartBtn").setAttribute("aria-label", count ? `Open your cart, ${count} item${count > 1 ? "s" : ""}` : "Open your cart");
   if (!cart.length) {
     $("#cartLines").innerHTML = `<p class="cempty">Nothing here yet. Add a piece from the shop and it will wait for you here.</p>`;
-    $("#cartFoot").innerHTML = `<a class="btn block" href="shop.html" data-close>See the furniture</a>`;
+    $("#cartFoot").innerHTML = `<a class="btn block" href="shop" data-close>See the furniture</a>`;
     return;
   }
   $("#cartLines").innerHTML = cart.map((l) => { const p = byId(l.id); return `
@@ -602,7 +602,7 @@ function hide() {
   if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
 }
 function goCalc(key) {
-  if (!$("#calc")) { location.href = "carpentry.html?price=" + encodeURIComponent(key || "") + "#calc"; return; }
+  if (!$("#calc")) { location.href = "carpentry?price=" + encodeURIComponent(key || "") + "#calc"; return; }
   hide();
   if (window.M2DCalc && key) M2DCalc.setItem(key);
   $("#calc").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
@@ -672,7 +672,7 @@ route(); // open straight onto a piece when the address names one
   box.addEventListener("click", (e) => {
     const b = e.target.closest("[data-hero]"); if (!b) return;
     try { localStorage.setItem("m2dc-hero-v2", b.dataset.hero); } catch (err) {}
-    location.href = "index.html?hero=" + b.dataset.hero;
+    location.href = "./?hero=" + b.dataset.hero;
   });
 })();
 
@@ -937,7 +937,7 @@ addEventListener("pageshow", () => $$(".veil").forEach((v) => v.remove())); // c
     $("#qcPiece").textContent = it.label;
     $("#qcSize").textContent = `${ft} ft (${Math.round(W).toLocaleString("en-SG")} mm)`;
     $("#qcCol").textContent = M.FIN[col].name;
-    $("#qcMore").href = "carpentry.html?price=" + item + "#calc";
+    $("#qcMore").href = "carpentry?price=" + item + "#calc";
     $$("#qcItems button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.item === item));
     $$("#qcWidths button").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.ft === ft));
     $$("#qcCols button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.col === col));
