@@ -29,6 +29,58 @@ const PRODUCTS = [
     dimNote: "Coffee table Ø 950 × H 340 mm. Side table Ø 550 × H 460 mm",
     desc: "A round walnut coffee table on three sculpted legs, with a matching tray-top side table." },
 ];
+/* ───── More pieces, from the supplier's price sheet. Each has one photo, its model number as its name, and a price
+   worked out from the sheet. The list is written by build-shop-list.py: change it there, not here. ───── */
+/* SHOP-LIST:START (written by build-shop-list.py, do not edit by hand) */
+PRODUCTS.push(
+  {"id": "w01", "type": "Coffee tables", "name": "W01 coffee table", "room": "Living", "price": 1450, "list": 1, "code": "W01", "sub": "Walnut veneer.", "dimNote": "W 1600 × D 900 × H 350 mm", "mat": "Walnut veneer on MDF", "desc": "A coffee table finished in walnut veneer."},
+  {"id": "w02", "type": "Coffee sets", "name": "W02 coffee set", "room": "Living", "price": 960, "list": 1, "code": "W02", "sub": "Walnut veneer.", "dimNote": "W 1000 × D 900 × H 350 mm. W 500 × D 500 × H 430 mm", "mat": "Walnut veneer on MDF", "desc": "A coffee table set finished in walnut veneer."},
+  {"id": "w03", "type": "Coffee tables", "name": "W03 coffee table", "room": "Living", "price": 1450, "list": 1, "code": "W03", "sub": "Walnut veneer.", "dimNote": "W 1260 × D 1000 × H 330 mm", "mat": "Walnut veneer on MDF", "desc": "A coffee table finished in walnut veneer."},
+  {"id": "w05", "type": "Coffee sets", "name": "W05 coffee set", "room": "Living", "price": 960, "list": 1, "code": "W05", "sub": "Walnut veneer and stone.", "dimNote": "W 950 × D 950 × H 340 mm. W 550 × D 550 × H 460 mm", "mat": "Walnut veneer on MDF, stone top", "desc": "A coffee table set finished in walnut veneer and stone."},
+  {"id": "w06", "type": "Coffee sets", "name": "W06 coffee set", "room": "Living", "price": 960, "list": 1, "code": "W06", "sub": "Walnut veneer and stone.", "dimNote": "W 950 × D 950 × H 330 mm. W 650 × D 650 × H 460 mm", "mat": "Walnut veneer on MDF, stone top", "desc": "A coffee table set finished in walnut veneer and stone."},
+  {"id": "w07", "type": "Coffee sets", "name": "W07 coffee set", "room": "Living", "price": 960, "list": 1, "code": "W07", "sub": "Walnut veneer and stone.", "dimNote": "W 900 × D 900 × H 350 mm. W 550 × D 550 × H 470 mm", "mat": "Walnut veneer on MDF, stone top", "desc": "A coffee table set finished in walnut veneer and stone."},
+  {"id": "w08", "type": "Coffee sets", "name": "W08 coffee set", "room": "Living", "price": 670, "list": 1, "code": "W08", "sub": "Walnut veneer and stone.", "dimNote": "W 900 × D 900 × H 330 mm. W 500 × D 500 × H 430 mm", "mat": "Walnut veneer on MDF, stone top", "desc": "A coffee table set finished in walnut veneer and stone."},
+  {"id": "w09", "type": "Coffee sets", "name": "W09 coffee set", "room": "Living", "price": 670, "list": 1, "code": "W09", "sub": "Walnut veneer.", "dimNote": "W 1050 × D 800 × H 360 mm. W 500 × D 500 × H 430 mm", "mat": "Walnut veneer on MDF", "desc": "A coffee table set finished in walnut veneer."},
+  {"id": "w10", "type": "Coffee sets", "name": "W10 coffee set", "room": "Living", "price": 670, "list": 1, "code": "W10", "sub": "Walnut veneer and stone.", "dimNote": "W 1100 × D 750 × H 330 mm. W 530 × D 530 × H 450 mm", "mat": "Walnut veneer on MDF, stone top", "desc": "A coffee table set finished in walnut veneer and stone."},
+  {"id": "w11", "type": "Coffee sets", "name": "W11 coffee set", "room": "Living", "price": 960, "list": 1, "code": "W11", "sub": "Walnut veneer and stone.", "dimNote": "W 1200 × D 800 × H 330 mm. W 500 × D 500 × H 430 mm", "mat": "Walnut veneer on MDF, stone top", "desc": "A coffee table set finished in walnut veneer and stone."},
+  {"id": "w12", "type": "Coffee tables", "name": "W12 coffee table", "room": "Living", "price": 1450, "list": 1, "code": "W12", "sub": "Walnut veneer and stone.", "dimNote": "W 1600 × D 900 × H 330 mm", "mat": "Walnut veneer on MDF, stone top", "desc": "A coffee table finished in walnut veneer, with a stone top."},
+  {"id": "w13", "type": "Coffee sets", "name": "W13 coffee set", "room": "Living", "price": 1060, "list": 1, "code": "W13", "sub": "Walnut veneer and stone.", "dimNote": "W 950 × D 950 × H 330 mm. W 500 × D 500 × H 460 mm", "mat": "Walnut veneer on MDF, stone top", "desc": "A coffee table set finished in walnut veneer and stone."},
+  {"id": "w15", "type": "Coffee tables", "name": "W15 coffee table", "room": "Living", "price": 1690, "list": 1, "code": "W15", "sub": "Walnut veneer.", "dimNote": "W 1600 × D 900 × H 350 mm", "mat": "Walnut veneer on MDF", "desc": "A coffee table finished in walnut veneer."},
+  {"id": "w16", "type": "Coffee tables", "name": "W16 coffee table", "room": "Living", "price": 1640, "list": 1, "code": "W16", "sub": "Walnut veneer.", "dimNote": "W 1600 × D 900 × H 350 mm", "mat": "Walnut veneer on MDF", "desc": "A coffee table finished in walnut veneer."},
+  {"id": "w17", "type": "Coffee tables", "name": "W17 coffee table", "room": "Living", "price": 1590, "list": 1, "code": "W17", "sub": "Walnut veneer.", "dimNote": "W 1600 × D 900 × H 340 mm", "mat": "Walnut veneer on MDF", "desc": "A coffee table finished in walnut veneer."},
+  {"id": "w18", "type": "Coffee sets", "name": "W18 coffee set", "room": "Living", "price": 770, "list": 1, "code": "W18", "sub": "Walnut veneer.", "dimNote": "W 900 × D 900 × H 340 mm. W 650 × D 650 × H 420 mm. W 500 × D 500 × H 500 mm", "mat": "Walnut veneer on MDF", "desc": "A coffee table set finished in walnut veneer."},
+  {"id": "w19", "type": "Coffee tables", "name": "W19 coffee table", "room": "Living", "price": 670, "list": 1, "code": "W19", "sub": "Walnut veneer and stone.", "dimNote": "W 1220 × D 750 × H 380 mm", "mat": "Walnut veneer on MDF, stone top", "desc": "A coffee table finished in walnut veneer, with a stone top."},
+  {"id": "w20", "type": "Coffee tables", "name": "W20 coffee table", "room": "Living", "price": 670, "list": 1, "code": "W20", "sub": "Walnut veneer and stone.", "dimNote": "W 1200 × D 700 × H 350 mm", "mat": "Walnut veneer on MDF, stone top", "desc": "A coffee table finished in walnut veneer, with a stone top."},
+  {"id": "w21", "type": "Coffee tables", "name": "W21 coffee table", "room": "Living", "price": 670, "list": 1, "code": "W21", "sub": "Walnut veneer and stone.", "dimNote": "W 1250 × D 900 × H 350 mm", "mat": "Walnut veneer on MDF, stone top", "desc": "A coffee table finished in walnut veneer, with a stone top."},
+  {"id": "w22", "type": "Coffee sets", "name": "W22 coffee set", "room": "Living", "price": 670, "list": 1, "code": "W22", "sub": "Walnut veneer and stone.", "dimNote": "W 800 × D 700 × H 400 mm. W 800 × D 700 × H 350 mm", "mat": "Walnut veneer on MDF, stone top", "desc": "A coffee table set finished in walnut veneer and stone."},
+  {"id": "w23", "type": "Coffee sets", "name": "W23 coffee set", "room": "Living", "price": 1300, "list": 1, "code": "W23", "sub": "Walnut veneer and stone.", "dimNote": "W 1000 × D 1000 × H 350 mm. W 480 × D 480 × H 460 mm", "mat": "Walnut veneer on MDF, stone top", "desc": "A coffee table set finished in walnut veneer and stone."},
+  {"id": "w25", "type": "Coffee sets", "name": "W25 coffee set", "room": "Living", "price": 1300, "list": 1, "code": "W25", "sub": "Walnut veneer and stone.", "dimNote": "W 1600 × D 900 × H 330 mm", "mat": "Walnut veneer on MDF, stone top", "desc": "A coffee table set finished in walnut veneer and stone."},
+  {"id": "w26", "type": "Coffee sets", "name": "W26 coffee set", "room": "Living", "price": 1250, "list": 1, "code": "W26", "sub": "Walnut veneer and stone.", "dimNote": "W 900 × D 900 × H 330 mm. W 450 × D 450 × H 430 mm", "mat": "Walnut veneer on MDF, stone top", "desc": "A coffee table set finished in walnut veneer and stone."},
+  {"id": "w27", "type": "Coffee sets", "name": "W27 coffee set", "room": "Living", "price": 1060, "list": 1, "code": "W27", "sub": "Walnut veneer and natural stone.", "dimNote": "W 1200 × D 800 × H 330 mm. W 450 × D 450 × H 420 mm", "mat": "Walnut veneer on MDF, natural stone top", "desc": "A coffee table set finished in walnut veneer and natural stone."},
+  {"id": "w28", "type": "Coffee sets", "name": "W28 coffee set", "room": "Living", "price": 1450, "list": 1, "code": "W28", "sub": "Walnut veneer.", "dimNote": "W 950 × D 950 × H 330 mm. W 550 × D 550 × H 460 mm", "mat": "Walnut veneer on MDF", "desc": "A coffee table set finished in walnut veneer."},
+  {"id": "w29", "type": "Coffee sets", "name": "W29 coffee set", "room": "Living", "price": 1050, "list": 1, "code": "W29", "sub": "Walnut veneer.", "dimNote": "W 950 × D 950 × H 330 mm. W 550 × D 550 × H 460 mm", "mat": "Walnut veneer on MDF", "desc": "A coffee table set finished in walnut veneer."},
+  {"id": "w30", "type": "Coffee sets", "name": "W30 coffee set", "room": "Living", "price": 770, "list": 1, "code": "W30", "sub": "Walnut veneer and stone.", "dimNote": "W 1100 × D 800 × H 360 mm. W 550 × D 550 × H 460 mm", "mat": "Walnut veneer on MDF, stone top", "desc": "A coffee table set finished in walnut veneer and stone."},
+  {"id": "w31", "type": "Coffee tables", "name": "W31 coffee table", "room": "Living", "price": 1450, "list": 1, "code": "W31", "sub": "Walnut veneer.", "dimNote": "W 1600 × D 900 × H 330 mm", "mat": "Walnut veneer on MDF", "desc": "A coffee table finished in walnut veneer."},
+  {"id": "w32", "type": "Coffee tables", "name": "W32 rotating coffee table", "room": "Living", "price": 670, "list": 1, "code": "W32", "sub": "Walnut veneer.", "dimNote": "W 1400 × D 800 × H 350 mm", "mat": "Walnut veneer on MDF", "desc": "A rotating coffee table finished in walnut veneer."},
+  {"id": "w33", "type": "Coffee tables", "name": "W33 coffee table", "room": "Living", "price": 1160, "list": 1, "code": "W33", "sub": "Walnut veneer.", "dimNote": "W 1600 × D 900 × H 350 mm", "mat": "Walnut veneer on MDF", "desc": "A coffee table finished in walnut veneer."},
+  {"id": "w35", "type": "Coffee sets", "name": "W35 coffee set", "room": "Living", "price": 670, "list": 1, "code": "W35", "sub": "Walnut veneer and stone.", "dimNote": "W 900 × D 900 × H 330 mm. W 450 × D 450 × H 430 mm", "mat": "Walnut veneer on MDF, stone top", "desc": "A coffee table set finished in walnut veneer and stone."},
+  {"id": "w36", "type": "Coffee tables", "name": "W36 coffee table", "room": "Living", "price": 1450, "list": 1, "code": "W36", "sub": "Walnut veneer.", "dimNote": "W 1600 × D 900 × H 330 mm", "mat": "Walnut veneer on MDF", "desc": "A coffee table finished in walnut veneer."},
+  {"id": "w37", "type": "Coffee tables", "name": "W37 coffee table", "room": "Living", "price": 1790, "list": 1, "code": "W37", "sub": "Walnut veneer and stone.", "dimNote": "W 1600 × D 1000 × H 330 mm", "mat": "Walnut veneer on MDF, stone top", "desc": "A coffee table finished in walnut veneer, with a stone top."},
+  {"id": "w38", "type": "Coffee tables", "name": "W38 coffee table", "room": "Living", "price": 1930, "list": 1, "code": "W38", "sub": "Walnut veneer.", "dimNote": "W 1800 × D 1000 × H 340 mm", "mat": "Walnut veneer on MDF", "desc": "A coffee table finished in walnut veneer."},
+  {"id": "d38", "type": "Consoles and cabinets", "name": "D38 TV console", "room": "Living", "price": 1450, "list": 1, "code": "D38", "sub": "Walnut veneer.", "dimNote": "W 2400 × D 500 × H 330 mm", "mat": "Walnut veneer on MDF", "desc": "A TV console finished in walnut veneer."},
+  {"id": "w39", "type": "Coffee sets", "name": "W39 coffee set", "room": "Living", "price": 960, "list": 1, "code": "W39", "sub": "Walnut veneer and stone.", "dimNote": "W 1000 × D 1000 × H 340 mm. W 550 × D 550 × H 460 mm", "mat": "Walnut veneer on MDF, stone top", "desc": "A coffee table set finished in walnut veneer and stone."},
+  {"id": "w50", "type": "Coffee tables", "name": "W50 coffee table", "room": "Living", "price": 1930, "list": 1, "code": "W50", "sub": "Walnut veneer.", "dimNote": "W 1800 × D 1000 × H 350 mm", "mat": "Walnut veneer on MDF", "desc": "A coffee table finished in walnut veneer."},
+  {"id": "w51", "type": "Coffee tables", "name": "W51 coffee table", "room": "Living", "price": 1930, "list": 1, "code": "W51", "sub": "Walnut veneer.", "dimNote": "W 1800 × D 1000 × H 350 mm", "mat": "Walnut veneer on MDF", "desc": "A coffee table finished in walnut veneer."},
+  {"id": "w52", "type": "Coffee sets", "name": "W52 coffee set", "room": "Living", "price": 1450, "list": 1, "code": "W52", "sub": "Walnut veneer.", "dimNote": "W 950 × D 950 × H 330 mm. W 500 × D 500 × H 430 mm", "mat": "Walnut veneer on MDF", "desc": "A coffee table set finished in walnut veneer."},
+  {"id": "w53", "type": "Coffee tables", "name": "W53 coffee table", "room": "Living", "price": 670, "list": 1, "code": "W53", "sub": "Walnut veneer.", "dimNote": "W 1000 × D 1000 × H 350 mm", "mat": "Walnut veneer on MDF", "desc": "A coffee table finished in walnut veneer."},
+  {"id": "w54", "type": "Coffee tables", "name": "W54 coffee table", "room": "Living", "price": 1060, "list": 1, "code": "W54", "sub": "Walnut veneer.", "dimNote": "W 1600 × D 900 × H 330 mm", "mat": "Walnut veneer on MDF", "desc": "A coffee table finished in walnut veneer."},
+  {"id": "w55", "type": "Coffee sets", "name": "W55 coffee set", "room": "Living", "price": 620, "list": 1, "code": "W55", "sub": "Walnut veneer.", "dimNote": "W 1000 × D 1000 × H 340 mm. W 500 × D 500 × H 450 mm", "mat": "Walnut veneer on MDF", "desc": "A coffee table set finished in walnut veneer."},
+  {"id": "w56", "type": "Coffee sets", "name": "W56 coffee set", "room": "Living", "price": 520, "list": 1, "code": "W56", "sub": "Walnut veneer.", "dimNote": "W 1400 × D 800 × H 330 mm. W 600 × D 550 × H 450 mm", "mat": "Walnut veneer on MDF", "desc": "A coffee table set finished in walnut veneer."},
+  {"id": "w57", "type": "Coffee sets", "name": "W57 coffee set", "room": "Living", "price": 860, "list": 1, "code": "W57", "sub": "Walnut veneer.", "dimNote": "W 1300 × D 750 × H 340 mm. W 550 × D 550 × H 450 mm", "mat": "Walnut veneer on MDF", "desc": "A coffee table set finished in walnut veneer."},
+  {"id": "d001", "type": "Dining tables", "name": "D001 dining table", "room": "Dining", "price": 2910, "list": 1, "code": "D001", "sub": "Walnut veneer.", "dimNote": "W 2400 × D 1100 × H 780 mm", "mat": "Walnut veneer on MDF", "desc": "A dining table finished in walnut veneer."},
+  {"id": "d002", "type": "Dining tables", "name": "D002 dining table", "room": "Dining", "price": 2820, "list": 1, "code": "D002", "sub": "Walnut veneer.", "dimNote": "W 2400 × D 1100 × H 750 mm", "mat": "Walnut veneer on MDF", "desc": "A dining table finished in walnut veneer."}
+);
+/* SHOP-LIST:END */
 const byId = (id) => PRODUCTS.find((p) => p.id === id);
 
 /* ───── Built-in carpentry. `calc` is the piece it opens in the price calculator. ───── */
@@ -363,7 +415,7 @@ function dropCards(grid) {
   }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 }));
   [...grid.children].forEach((el) => { el.classList.add("drop"); io.observe(el); });
 }
-const TYPES = ["Everything", "Dining tables", "Coffee sets", "Consoles and cabinets"];
+const TYPES = ["Everything", "Dining tables", "Coffee tables", "Coffee sets", "Consoles and cabinets"];
 const QUICK = ["Dining table", "Coffee table", "TV console", "Cabinet", "Stone top"];
 let type = "Everything", find = "";
 const qtyPick = {}; // quantity chosen for each piece before it is added
@@ -377,7 +429,7 @@ const cardHTML = (p) => `
     <div class="sc">
       <a class="sc-link" href="${ITEM}#item-${p.id}">
         <span class="sc-pic">
-          <img class="cover" src="${asset("assets/shop/cover/" + p.id + ".jpg")}" alt="${p.name} in a room" loading="lazy" width="1200" height="1200">
+          <img class="cover" src="${asset("assets/shop/cover/" + p.id + ".jpg")}" alt="${p.list ? p.name : p.name + " in a room"}" loading="lazy" width="1200" height="1200">
         </span>
         <span class="sc-meta"><small>${p.type}</small><strong>${p.name}</strong><em>${money(p.price)}</em></span>
       </a>
@@ -403,11 +455,13 @@ if ($("#featGrid")) { $("#featGrid").innerHTML = ["telok", "marina", "zh-tv", "s
 /* ═════ One piece ═════
    #item-<id> shows that piece on a page of its own: the rest of the page is put away until you go back. */
 function renderItem(p) {
-  const shots = [["assets/shop/cover/" + p.id + ".jpg", "In a room", "room"], ["assets/shop/cut/" + p.id + ".webp", "The piece", "cut"], ["assets/shop/" + p.id + ".jpg", "Up close", "room"], ["assets/shop/" + p.id + "-sheet.jpg", "Sizes", "sheet"]];
+  // pieces from the price sheet (p.list) have one photo; Ben's own pieces have four pictures
+  const shots = p.list ? [["assets/shop/list/" + p.id + ".jpg", "Photo", "photo"]] : [["assets/shop/cover/" + p.id + ".jpg", "In a room", "room"], ["assets/shop/cut/" + p.id + ".webp", "The piece", "cut"], ["assets/shop/" + p.id + ".jpg", "Up close", "room"], ["assets/shop/" + p.id + "-sheet.jpg", "Sizes", "sheet"]];
   const main = $("#itMain"), pick = (i) => {
     main.src = asset(shots[i][0]); main.alt = `${p.name}: ${shots[i][1].toLowerCase()}`; main.parentElement.dataset.kind = shots[i][2];
     $$("#itThumbs button").forEach((b, k) => b.setAttribute("aria-pressed", k === i));
   };
+  $("#itThumbs").hidden = shots.length < 2;
   $("#itThumbs").innerHTML = shots.map(([s, label, kind], i) => `<button type="button" data-shot="${i}" data-kind="${kind}" aria-label="${label}"><img src="${asset(s)}" alt=""><span>${label}</span></button>`).join("");
   $("#itThumbs").onclick = (e) => { const b = e.target.closest("[data-shot]"); if (b) pick(+b.dataset.shot); };
   pick(0);
@@ -415,7 +469,8 @@ function renderItem(p) {
   $("#itName").textContent = p.name; $("#itPrice").textContent = money(p.price); $("#itDesc").textContent = p.desc;
   $("#itBuy").innerHTML = `<button type="button" class="btn" data-add="${p.id}" data-n="1">Add to cart</button>`;
   $("#itWa").href = wa(`Hi M2D Carpentry, I'm interested in the ${p.name} (${money(p.price)}).`);
-  $("#itFacts").innerHTML = [["Size", p.dimNote || `W ${p.W} × D ${p.D} × H ${p.H} mm`], ["Finish", "Walnut"], ["Built to order", "4–6 weeks for most pieces"], ["Installed by", "Our own team"]]
+  $("#itFacts").innerHTML = (p.list ? [["Size", p.dimNote], ["Material", p.mat], ["Model", p.code]]
+    : [["Size", p.dimNote || `W ${p.W} × D ${p.D} × H ${p.H} mm`], ["Finish", "Walnut"], ["Built to order", "4–6 weeks for most pieces"], ["Installed by", "Our own team"]])
     .map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
   $("#itMore").innerHTML = PRODUCTS.filter((x) => x.id !== p.id).sort((x, y) => (y.type === p.type) - (x.type === p.type)).slice(0, 4).map(cardHTML).join("");
   dropCards($("#itMore"));
